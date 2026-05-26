@@ -69,7 +69,8 @@ if(VELOX_ENABLE_ARROW)
   endif()
   set(
     ARROW_CMAKE_ARGS
-    -DARROW_PARQUET=OFF
+    -DARROW_PARQUET=ON
+    -DARROW_FILESYSTEM=ON
     -DARROW_DEPENDENCY_SOURCE=AUTO
     # Force Arrow to use static variants; vcpkg x64-windows-static only provides
     # static libraries, so shared targets (zstd::libzstd_shared etc.) don't exist.

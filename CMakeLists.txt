@@ -13,6 +13,16 @@
 # limitations under the License.
 cmake_minimum_required(VERSION 3.28)
 message(STATUS "Building using CMake version: ${CMAKE_VERSION}")
+
+# Force static CRT (/MT, /MTd) on MSVC to match vcpkg x64-windows-static and
+# downstream gluten link. Without this, velox sublibs compile with the default
+# /MD and consumers see hundreds of `__imp_<math_fn>` LNK2019 unresolved
+# externals (cbrt/expm1/hypot/log1p/...). CMP0091 must be NEW BEFORE project().
+if(WIN32)
+    cmake_policy(SET CMP0091 NEW)
+    set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+endif()
+
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED TRUE)
 set(CMAKE_CXX_EXTENSIONS ON) # Big Int is an extension
